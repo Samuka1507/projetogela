@@ -83,7 +83,7 @@ function finalizarPedido() {
     // 3. IMPORTANTE: Coloque o seu número de WhatsApp aqui!
     // Formato: 55 (Brasil) + DDD + Número. Tudo sem espaço ou traços.
     // Exemplo: 5511999999999
-    const numeroWhatsApp = "5511999999999";
+    const numeroWhatsApp = "5543988027631";
 
     // 4. Cria o link oficial do WhatsApp e abre em uma nova aba
     const url = `https://wa.me/${numeroWhatsApp}?text=${mensagemCodificada}`;
