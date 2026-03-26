@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geladinhos Gourmet</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <h1>🍦 Geladinhos Gourmet</h1>
+        <p>Refresque seu dia com os melhores sabores!</p>
+    </header>
+
+    <main class="container">
+        <section class="vitrine">
+            <h2>Nossos Sabores Gourmet</h2>
+            <div class="grid-produtos">
+
+                <div class="cartao-produto">
+                    <div class="emoji-produto">🍓</div>
+                    <h3>Mousse de Morango</h3>
+                    <p class="preco">R$ 6,00</p>
+                    <button onclick="adicionarAoCarrinho('Mousse de Morango', 6.00)">Comprar</button>
+                </div>
+
+                <div class="cartao-produto">
+                    <div class="emoji-produto">💛</div>
+                    <h3>Maracujá com calda</h3>
+                    <p class="preco">R$ 6,00</p>
+                    <button onclick="adicionarAoCarrinho('Maracujá com calda da Maracujá', 6.00)">Comprar</button>
+                </div>
+
+                <div class="cartao-produto">
+                    <div class="emoji-produto">🍫</div>
+                    <h3>Mousse de Chocolate</h3>
+                    <p class="preco">R$ 6,00</p>
+                    <button onclick="adicionarAoCarrinho('Mousse de Chocolate', 6.00)">Comprar</button>
+                </div>
+
+                <div class="cartao-produto">
+                    <div class="emoji-produto">🍓🥛</div>
+                    <h3>Morango com Ninho</h3>
+                    <p class="preco">R$ 6,00</p>
+                    <button onclick="adicionarAoCarrinho('Morango com Ninho', 6.00)">Comprar</button>
+                </div>
+
+                <div class="cartao-produto">
+                    <div class="emoji-produto">🥜</div>
+                    <h3>Paçoca Cremosa</h3>
+                    <p class="preco">R$ 6,00</p>
+                    <button onclick="adicionarAoCarrinho('Paçoca cremosa', 6.00)">Comprar</button>
+                </div>
+
+                <div class="cartao-produto">
+                    <div class="emoji-produto">🥛🍫</div>
+                    <h3>Ninho com Nutella</h3>
+                    <p class="preco">R$ 6,00</p>
+                    <button onclick="adicionarAoCarrinho('Ninho com Nutella', 6.00)">Comprar</button>
+                </div>
+
+                <div class="cartao-produto">
+                    <div class="emoji-produto">💛🍫</div>
+                    <h3>Maracujá c/ Chocolate</h3>
+                    <p class="preco">R$ 6,00</p>
+                    <button onclick="adicionarAoCarrinho('Maracujá com chocolate', 6.00)">Comprar</button>
+                </div>
+
+            </div>
+        </section>
+
+        <aside class="carrinho">
+            <h2>🛒 Seu Pedido</h2>
+            <ul id="lista-carrinho">
+                <li class="carrinho-vazio">Seu carrinho está vazio.</li>
+            </ul>
+            <div class="total-carrinho">
+                <strong>Total: </strong> <span id="valor-total">R$ 0,00</span>
+            </div>
+            <button class="btn-finalizar" onclick="finalizarPedido()">Finalizar Pedido via WhatsApp</button>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Geladinhos Gourmet. Feito com muito gelo e amor.</p>
+    </footer>
+
+</body>
+
+</html>

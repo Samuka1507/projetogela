@@ -1,0 +1,219 @@
+/* Reset básico para padronizar o visual */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fdf5e6;
+    /* Cor creme clarinha */
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Cabeçalho */
+.cabecalho {
+    background-color: #ff6b81;
+    /* Rosa melancia */
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.cabecalho p {
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+}
+
+/* Container Principal - Ajustado para organizar vitrine e carrinho */
+.container {
+    display: flex;
+    align-items: flex-start;
+    /* Mantém o carrinho lá no topo */
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex: 1;
+}
+
+/* Vitrine de Produtos */
+.vitrine {
+    flex: 2;
+    min-width: 300px;
+}
+
+.vitrine h2 {
+    color: #ff4757;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #ff4757;
+    padding-bottom: 0.5rem;
+}
+
+/* Forçando DUAS COLUNAS para os produtos */
+.grid-produtos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* Exatamente 2 colunas com o mesmo tamanho */
+    gap: 1.5rem;
+}
+
+/* Cartão do Produto */
+.cartao-produto {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.cartao-produto:hover {
+    transform: translateY(-5px);
+}
+
+.emoji-produto {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.cartao-produto h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #2f3542;
+}
+
+.preco {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2ed573;
+    margin-bottom: 1rem;
+}
+
+button {
+    background-color: #1e90ff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #3742fa;
+}
+
+/* Carrinho Lateral */
+.carrinho {
+    flex: 1;
+    min-width: 300px;
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    align-self: flex-start;
+}
+
+.carrinho h2 {
+    color: #ff4757;
+    margin-bottom: 1.5rem;
+}
+
+#lista-carrinho {
+    list-style: none;
+    margin-bottom: 1.5rem;
+}
+
+#lista-carrinho li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+}
+
+.carrinho-vazio {
+    color: #a4b0be;
+    font-style: italic;
+    justify-content: center !important;
+}
+
+.total-carrinho {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    text-align: right;
+}
+
+.btn-finalizar {
+    background-color: #2ed573;
+}
+
+.btn-finalizar:hover {
+    background-color: #26de81;
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: #2f3542;
+    color: white;
+    margin-top: auto;
+}
+
+/* Regra para telas de celular (responsividade) */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        /* Coloca o carrinho embaixo dos produtos no celular */
+    }
+
+    .grid-produtos {
+        grid-template-columns: 1fr;
+        /* Em celulares muito pequenos, volta para 1 coluna para não quebrar o texto */
+    }
+
+    .carrinho {
+        width: 100%;
+        /* Carrinho ocupa a tela toda no celular */
+    }
+}
+
+/* --- NOVOS ESTILOS PARA O BOTÃO DE REMOVER --- */
+#lista-carrinho li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Alinha o texto e o botão ao centro */
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+/* Oculta a formatação padrão do botão no carrinho */
+.btn-remover {
+    background-color: transparent;
+    color: #ff4757;
+    font-size: 0.9rem;
+    padding: 5px 10px;
+    width: auto;
+    border-radius: 8px;
+}
+
+.btn-remover:hover {
+    background-color: #ffebef;
+}
