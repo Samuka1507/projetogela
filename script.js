@@ -59,33 +59,60 @@ function atualizarTelaCarrinho() {
     displayTotal.textContent = `R$ ${valorTotal.toFixed(2).replace('.', ',')}`;
 }
 
-// Função para enviar o pedido direto para o WhatsApp
+// NOVA FUNÇÃO: Mostra ou esconde o campo de troco
+function alternarTroco() {
+    const opcaoDinheiro = document.querySelector('input[name="forma-pagamento"][value="dinheiro"]').checked;
+    const divTroco = document.getElementById('div-troco');
+
+    if (opcaoDinheiro) {
+        divTroco.style.display = 'flex'; // Mostra o campo de troco
+    } else {
+        divTroco.style.display = 'none'; // Esconde o campo de troco
+        document.getElementById('valor-troco').value = ''; // Limpa o valor digitado
+    }
+}
+
+// FUNÇÃO ATUALIZADA: Enviar pedido para o WhatsApp com pagamento
 function finalizarPedido() {
     if (carrinho.length === 0) {
         alert("Adicione pelo menos um geladinho ao carrinho antes de finalizar!");
         return;
     }
 
-    // 1. Monta a mensagem bem bonita com os emojis
+    // 1. Captura a forma de pagamento escolhida
+    const formaPagamento = document.querySelector('input[name="forma-pagamento"]:checked').value;
+    let infoPagamento = "";
+
+    // 2. Monta o texto de acordo com a escolha (PIX ou Dinheiro)
+    if (formaPagamento === "pix") {
+        infoPagamento = "*Forma de Pagamento:* PIX\n*Chave PIX:* 43 98802-7631";
+    } else {
+        const valorTroco = document.getElementById('valor-troco').value;
+        infoPagamento = "*Forma de Pagamento:* Dinheiro\n";
+
+        // Verifica se a pessoa digitou um troco e se ele é maior que o valor da compra
+        if (valorTroco && parseFloat(valorTroco) > valorTotal) {
+            infoPagamento += `*Precisa de troco para:* R$ ${parseFloat(valorTroco).toFixed(2).replace('.', ',')}`;
+        } else {
+            infoPagamento += "*Não precisa de troco*";
+        }
+    }
+
+    // 3. Monta a mensagem completa para o WhatsApp
     let mensagem = "Olá! Gostaria de fazer o seguinte pedido de geladinhos:\n\n";
 
     carrinho.forEach(item => {
         mensagem += `🍦 ${item.nome} - R$ ${item.preco.toFixed(2).replace('.', ',')}\n`;
     });
 
-    // O asterisco (*) no WhatsApp deixa o texto em negrito
-    mensagem += `\n*Total do Pedido: R$ ${valorTotal.toFixed(2).replace('.', ',')}*`;
-    mensagem += "\n\nComo podemos combinar a entrega/retirada e o pagamento?";
+    mensagem += `\n*Total do Pedido: R$ ${valorTotal.toFixed(2).replace('.', ',')}*\n\n`;
+    mensagem += infoPagamento; // Adiciona as informações de pagamento aqui
+    mensagem += "\n\nComo podemos combinar a entrega/retirada?";
 
-    // 2. Transforma o texto em um formato que a internet entende (URL)
+    // 4. Cria o link do WhatsApp (Já coloquei o número do seu PIX aqui!)
     const mensagemCodificada = encodeURIComponent(mensagem);
+    const numeroWhatsApp = "5543988027631"; // 55 + DDD + Número
 
-    // 3. IMPORTANTE: Coloque o seu número de WhatsApp aqui!
-    // Formato: 55 (Brasil) + DDD + Número. Tudo sem espaço ou traços.
-    // Exemplo: 5511999999999
-    const numeroWhatsApp = "5543988027631";
-
-    // 4. Cria o link oficial do WhatsApp e abre em uma nova aba
     const url = `https://wa.me/${numeroWhatsApp}?text=${mensagemCodificada}`;
     window.open(url, '_blank');
 
@@ -93,4 +120,8 @@ function finalizarPedido() {
     carrinho = [];
     valorTotal = 0;
     atualizarTelaCarrinho();
+
+    // Reseta o botão para PIX por padrão
+    document.querySelector('input[name="forma-pagamento"][value="pix"]').checked = true;
+    alternarTroco();
 }

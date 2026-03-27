@@ -81,6 +81,24 @@
             <div class="total-carrinho">
                 <strong>Total: </strong> <span id="valor-total">R$ 0,00</span>
             </div>
+            <div class="pagamento">
+                <h3>💳 Forma de Pagamento</h3>
+                <div class="opcoes-pagamento">
+                    <label>
+                        <input type="radio" name="forma-pagamento" value="pix" checked onchange="alternarTroco()">
+                        PIX
+                    </label>
+                    <label>
+                        <input type="radio" name="forma-pagamento" value="dinheiro" onchange="alternarTroco()">
+                        Dinheiro
+                    </label>
+                </div>
+
+                <div id="div-troco" style="display: none;">
+                    <label for="valor-troco">Precisa de troco para quanto?</label>
+                    <input type="number" id="valor-troco" placeholder="Ex: 50" min="0" step="1">
+                </div>
+            </div>
             <button class="btn-finalizar" onclick="finalizarPedido()">Finalizar Pedido via WhatsApp</button>
         </aside>
     </main>
